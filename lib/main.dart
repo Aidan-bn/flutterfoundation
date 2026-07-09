@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 //import 'package:flutterfoundation/days/day1.dart';
 import 'package:flutterfoundation/days/day2.dart';
+import 'package:flutterfoundation/days/day3.dart';
 
 
 void main() {
@@ -23,7 +24,8 @@ class FlutterFoudation extends StatelessWidget {
           backgroundColor: Colors.lightBlue,
         ),
         // body: FirstDay(),
-        body: SecodDay(),
+        //body: SecodDay(),
+        body: ThirdDay(),
       ),
     );
   }
