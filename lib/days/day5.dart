@@ -5,33 +5,58 @@ class FifthDay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      child: Column(
-        children: [
-          Expanded(
-            child: allPersons(),
-          ),
-          SizedBox(height: 20),
-          Text("Hello there"),
-        ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 5, 20, 5),
+      child: SizedBox(
+        child: Column(
+          children: [
+            Expanded(child: allPersons()),
+            SizedBox(height: 20),
+            Card(borderOnForeground: true),
+            gridBoxes(),
+            SizedBox(height: 10),
+            Text("Hello there"),
+          ],
+        ),
       ),
     );
   }
 
+  GridView gridBoxes() {
+    return GridView.extent(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            maxCrossAxisExtent: 100,
+            crossAxisSpacing: 20,
+            mainAxisSpacing: 20,
+            children: List.generate(
+              8,
+              (index) => Container(
+                color: Colors.blue,
+                child: Center(child: Text("Item ${index + 1}")),
+              ),
+            ),
+          );
+  }
+
   ListView allPersons() {
     return ListView.builder(
-              itemCount: users.length,
-              itemBuilder: (BuildContext context, int index) {
-                return ListTile(
-                  leading: CircleAvatar(
-                    radius: 20,
-                    backgroundImage: NetworkImage(users[index].image),
-                  ),
-                  title: Text(users[index].name),
-                  subtitle: Text(users[index].bio),
-                );
-              },
-            );
+      itemCount: users.length,
+      itemBuilder: (BuildContext context, int index) {
+        return ListTile(
+          leading: CircleAvatar(
+            radius: 20,
+            backgroundImage: NetworkImage(users[index].image),
+          ),
+          title: Text(
+            users[index].name,
+            style: TextStyle(fontWeight: FontWeight(600)),
+          ),
+          subtitle: Text(users[index].bio),
+          // trailing: SizedBox(height: 10),
+        );
+      },
+    );
   }
 }
 
@@ -83,7 +108,7 @@ List<User> users = [
         "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   ),
   User(
-    name: "Habayo Mshua",
+    name: "Huruma Mshua",
     image:
         "https://images.unsplash.com/photo-1656848222673-e07026bb242e?q=80&w=437&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     timeStamp: "1hr",
