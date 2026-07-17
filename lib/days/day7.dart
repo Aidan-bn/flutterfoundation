@@ -13,7 +13,7 @@ class _SeventhDayState extends State<SeventhDay> {
     return Scaffold(
 
       body: GridView.builder(
-        itemCount: 4,
+        itemCount: 8,
         itemBuilder: (BuildContext context, int index) {
           return Padding(
             padding: const EdgeInsets.all(10.0),
