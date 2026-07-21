@@ -32,6 +32,10 @@ class NinethDay extends StatelessWidget {
             itemCount: quotes.length,
             itemBuilder: (context, index) {
               return Card(
+                shadowColor: Colors.blue,
+                // shape: RoundedRectangleBorder(
+                //   borderRadius: BorderRadius.circular(50),
+                // ),
                 elevation: 8,
                 child: ListTile(
                   tileColor: Colors.amber,
