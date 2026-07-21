@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutterfoundation/model/localService.dart';
+import 'package:flutterfoundation/model/localservice.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutterfoundation/model/person.dart';
 
@@ -10,6 +10,7 @@ class EightDay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Center(
             child: Text(
