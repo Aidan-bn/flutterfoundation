@@ -4,13 +4,13 @@ List<Customer> customers = [
   Customer(
     serial: "1",
     type: "Company",
-    description: "For industrial chemicals ",
+    description: "Industrial",
     quantity: "20",
   ),
    Customer(
     serial: "2",
     type: "NGO",
-    description: "Training to farmers",
+    description: "Training",
     quantity: "4",
   ),
 ];
