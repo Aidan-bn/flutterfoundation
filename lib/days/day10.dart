@@ -12,12 +12,7 @@ class _TenthDayState extends State<TenthDay> {
   int selectedIndex = 0;
 
   //list of items to be selected
-  final List<Widget> widgetOptions = [
-    Text("Home"),
-    Text("Category"),
-    Text("Cart"),
-    Text("Profile"),
-  ];
+  final List<Widget> widgetOptions = [Home(), Cartegory(), Cart(), Profile()];
 
   //create a function to bind the item index and called with onTap
   void onItemTapped(int index) {
@@ -29,7 +24,7 @@ class _TenthDayState extends State<TenthDay> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text("Confirmed payment")),
+      body: Center(child: widgetOptions[selectedIndex]),
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.blue,
@@ -45,14 +40,83 @@ class _TenthDayState extends State<TenthDay> {
             icon: Icon(Icons.shopping_bag),
             label: "Cart",
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person), 
-            label: "Profile"
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
         ],
         currentIndex: selectedIndex,
         onTap: onItemTapped,
       ),
     );
+  }
+}
+
+class Home extends StatefulWidget {
+  const Home({super.key});
+
+  @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: ElevatedButton(
+          child: Text("Go!"),
+          onPressed: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text("Welcome back chief"),
+                backgroundColor: Colors.green,
+                duration: Duration(seconds: 1),
+                action: SnackBarAction(label: "Undo", onPressed: () {}),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class Cartegory extends StatefulWidget {
+  const Cartegory({super.key});
+
+  @override
+  State<Cartegory> createState() => _CartegoryState();
+}
+
+class _CartegoryState extends State<Cartegory> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Center(child: Text("This is the Category Page")));
+  }
+}
+
+class Cart extends StatefulWidget {
+  const Cart({super.key});
+
+  @override
+  State<Cart> createState() => _CartState();
+}
+
+class _CartState extends State<Cart> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Center(child: Text("This is the Cart Page")));
+  }
+}
+
+class Profile extends StatefulWidget {
+  const Profile({super.key});
+
+  @override
+  State<Profile> createState() => _ProfileState();
+}
+
+class _ProfileState extends State<Profile> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: Center(child: Text("This is the Profile Page")));
   }
 }
