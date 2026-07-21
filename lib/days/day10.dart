@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutterfoundation/data/customer_data.dart';
 
 class TenthDay extends StatefulWidget {
   const TenthDay({super.key});
@@ -89,7 +90,26 @@ class Cartegory extends StatefulWidget {
 class _CartegoryState extends State<Cartegory> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text("This is the Category Page")));
+    return Scaffold(
+      body: DataTable(
+        columns: [
+          DataColumn(label: Text("serial")),
+          DataColumn(label: Text("Type")),
+          DataColumn(label: Text("Description")),
+          DataColumn(label: Text("quantity")),
+        ],
+        rows: customers.map((customer) {
+          return DataRow(
+            cells: [
+              DataCell(Text(customer.serial)),
+              DataCell(Text(customer.type)),
+              DataCell(Text(customer.description)),
+              DataCell(Text(customer.quantity)),
+            ],
+          );
+        }).toList(),
+      ),
+    );
   }
 }
 
