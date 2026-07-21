@@ -93,10 +93,10 @@ class _CartegoryState extends State<Cartegory> {
     return Scaffold(
       body: DataTable(
         columns: [
-          DataColumn(label: Text("serial")),
+          DataColumn(label: Text("No")),
           DataColumn(label: Text("Type")),
-          DataColumn(label: Text("Description")),
-          DataColumn(label: Text("quantity")),
+          DataColumn(label: Text("Desc")),
+          DataColumn(label: Text("Quantity")),
         ],
         rows: customers.map((customer) {
           return DataRow(
@@ -123,8 +123,47 @@ class Cart extends StatefulWidget {
 class _CartState extends State<Cart> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: Center(child: Text("This is the Cart Page")));
+    return Scaffold(
+      body: Center(
+        //child: Text("This is the Cart Page"
+        child: ElevatedButton(
+          onPressed: () => showMyAlertDialog(
+            context,
+            "Sample Alert",
+            "This is a customized alert",
+          ),
+          child: Text("Working with Alerts!"),
+        ),
+      ),
+      //)
+    );
   }
+}
+
+void showMyAlertDialog(BuildContext context, String title, String content) {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: Text(title),
+        content: Text(content),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: Text("Cancel", style: TextStyle(color: Colors.red),),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: Text("Ok"),
+          ),
+        ],
+      );
+    },
+  );
 }
 
 class Profile extends StatefulWidget {
