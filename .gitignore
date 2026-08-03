@@ -12,6 +12,9 @@
 .swiftpm/
 migrate_working_dir/
 
+vid/
+*.mp4
+
 # IntelliJ related
 *.iml
 *.ipr
