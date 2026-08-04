@@ -38,6 +38,10 @@ class UserForm extends StatelessWidget {
               ScaffoldMessenger.of(
                 context,
               ).showSnackBar(SnackBar(content: Text("User Details Updated")));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ThirteenthDay()),
+              );
             },
             child: Text("Submit"),
           ),
